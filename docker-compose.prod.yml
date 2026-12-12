@@ -1,7 +1,7 @@
 # Production stack of the public site, deployed by .github/workflows/ci-cd.yml on the self-hosted runner.
-# Postgres belongs to the CMS stack (LextaGoCMS/docker-compose.prod.yml): the backend joins its external
-# network "lextago-db", so deploy the CMS first. Secrets come from the GitHub secret SITE_ENV — never in git.
-# Locally: ENV_FILE=./my.env docker compose --env-file ./my.env -f docker-compose.prod.yml up -d
+# Postgres is the shared "lextago-db" stack (db/docker-compose.yml, started by db/ensure.sh); the backend
+# joins its external network. Secrets come from the GitHub secret SITE_ENV — never in git.
+# Locally: db/ensure.sh ./my.env && ENV_FILE=./my.env docker compose --env-file ./my.env -f docker-compose.prod.yml up -d
 name: lextago-site
 
 services:
@@ -45,4 +45,4 @@ services:
 
 networks:
   lextago-db:
-    external: true # created by the CMS stack
+    external: true # created by db/ensure.sh
