@@ -1,0 +1,48 @@
+# Production stack of the public site, deployed by .github/workflows/ci-cd.yml on the self-hosted runner.
+# Postgres belongs to the CMS stack (LextaGoCMS/docker-compose.prod.yml): the backend joins its external
+# network "lextago-db", so deploy the CMS first. Secrets come from the GitHub secret SITE_ENV — never in git.
+# Locally: ENV_FILE=./my.env docker compose --env-file ./my.env -f docker-compose.prod.yml up -d
+name: lextago-site
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: lextago-site-backend:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    env_file:
+      - ${ENV_FILE:?set ENV_FILE}
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: postgres://${POSTGRES_USER:?set POSTGRES_USER}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:?set POSTGRES_DB}
+    networks: [default, lextago-db]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/api/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      start_period: 20s
+      retries: 6
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        API_PROXY_TARGET: http://backend:3000
+        NEXT_PUBLIC_API_URL: "" # browser → same-origin /api/* → proxied to the backend
+    image: lextago-site-frontend:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    environment:
+      API_INTERNAL_URL: http://backend:3000 # server-side fetches (projects, clients, posts)
+    ports:
+      - "${SITE_PORT:-3001}:3001" # put your TLS reverse proxy (Caddy/nginx/Cloudflare Tunnel) in front of this
+    networks: [default]
+    depends_on:
+      backend:
+        condition: service_healthy
+
+networks:
+  lextago-db:
+    external: true # created by the CMS stack
