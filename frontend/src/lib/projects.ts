@@ -1,4 +1,5 @@
 import { cacheLife } from "next/cache";
+import { CMS_UNAVAILABLE } from "@/lib/cmsCache";
 import { API_INTERNAL_URL } from "@/lib/site";
 import type { Accent } from "@/data/home";
 import type { Locale } from "@/i18n/config";
@@ -36,7 +37,7 @@ export async function getFeaturedProjects(): Promise<CmsProject[] | null> {
     return projects;
   } catch (error) {
     console.error("[projects] could not load from the CMS:", error);
-    cacheLife("seconds");
+    cacheLife(CMS_UNAVAILABLE);
     return null;
   }
 }

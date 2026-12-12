@@ -1,4 +1,5 @@
 import { cacheLife } from "next/cache";
+import { CMS_UNAVAILABLE } from "@/lib/cmsCache";
 import { clientLogos } from "@/data/home";
 import { API_INTERNAL_URL } from "@/lib/site";
 
@@ -27,7 +28,7 @@ export async function getClients(): Promise<CmsClient[]> {
     return clients;
   } catch (error) {
     console.error("[clients] could not load from the CMS:", error);
-    cacheLife("seconds");
+    cacheLife(CMS_UNAVAILABLE);
     return fallback;
   }
 }
