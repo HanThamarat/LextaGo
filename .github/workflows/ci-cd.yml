@@ -62,9 +62,6 @@ jobs:
     environment: production
     steps:
       - uses: actions/checkout@v4
-      - name: Check the CMS database network exists
-        run: |
-          docker network inspect lextago-db >/dev/null 2>&1 || { echo "::error::Docker network lextago-db not found — deploy LextaGoCMS first (its Postgres creates it)"; exit 1; }
       - name: Write env file from secret
         env:
           SITE_ENV: ${{ secrets.SITE_ENV }}
@@ -73,6 +70,8 @@ jobs:
           umask 077
           printf '%s\n' "$SITE_ENV" > "$RUNNER_TEMP/lextago-site.env"
           echo "ENV_FILE=$RUNNER_TEMP/lextago-site.env" >> "$GITHUB_ENV"
+      - name: Ensure shared Postgres (lextago-db stack)
+        run: bash db/ensure.sh "$ENV_FILE"
       - name: Deploy
         env:
           IMAGE_TAG: ${{ github.sha }}
