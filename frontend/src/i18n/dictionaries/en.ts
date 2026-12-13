@@ -75,6 +75,7 @@ export const en = {
     tags: ["Web app", "Business system", "Mobile app", "UX/UI design"],
     ctaPrimary: "Get started",
     ctaFastwork: "Hire on Fastwork",
+    mascotAlt: "Gogo, the Lextago mascot: a friendly indigo squircle with a lime slash ear, waving hello",
   },
   clients: { label: "Trusted by teams at", aria: "Clients" },
   services: {
