@@ -25,6 +25,10 @@ export const techStack: TechName[][] = [
   ["AWS", "Docker"],
 ];
 
+/** Animated mini visual per tech group, same order as techStack / dict.tech.groups. */
+export const techVisuals = ["frontend", "backend", "mobile", "data", "cloud"] as const;
+export type TechVisualKind = (typeof techVisuals)[number];
+
 export type ServiceKind =
   | "development" | "security" | "site" | "accessibility" | "deployment" | "consultant"
   | "design" | "cloud" | "social" | "marketing" | "application" | "analytics";
@@ -75,5 +79,16 @@ export const socialLinks = [
 export const flowViewBox = { w: 1000, h: 460 } as const;
 export const flowHub = { x: 410, w: 180, y: 230 } as const;
 export const flowNodeWidth = 260;
-export const flowSources = [{ y: 58 }, { y: 172 }, { y: 288 }, { y: 402 }];
-export const flowOutputs = [{ y: 77 }, { y: 230 }, { y: 383 }];
+export const flowSources = [
+  { y: 58, icon: "erp" },
+  { y: 172, icon: "payments" },
+  { y: 288, icon: "database" },
+  { y: 402, icon: "api" },
+] as const;
+export const flowOutputs = [
+  { y: 77, icon: "web" },
+  { y: 230, icon: "dashboard" },
+  { y: 383, icon: "mobile" },
+] as const;
+/** Icons for dict.connect.features, by index. */
+export const flowFeatureIcons = ["api", "plug", "workflow"] as const;

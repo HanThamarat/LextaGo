@@ -2,6 +2,7 @@
 
 import { motion, type Variants } from "motion/react";
 import { Accent } from "@/components/ui/Accent";
+import { cn } from "@/lib/cn";
 import { DURATION, EASE_OUT_EXPO, STAGGER } from "@/lib/motion";
 
 const container: Variants = {
@@ -22,7 +23,9 @@ export function HeroHeadline({
   before,
   accent,
   after,
+  className,
 }: {
+  className?: string;
   line1: string;
   before: string;
   accent: string;
@@ -32,7 +35,7 @@ export function HeroHeadline({
   const line2Start = words1.length;
 
   return (
-    <motion.h1 className="mt-7 text-display-xl text-paper-50" variants={container} initial="hidden" animate="show">
+    <motion.h1 className={cn("mt-7 text-display-xl text-paper-50", className)} variants={container} initial="hidden" animate="show">
       <span className="sr-only">{`${line1} ${before} ${accent} ${after}`}</span>
       <span aria-hidden className="block">
         {words1.map((w, i) => (

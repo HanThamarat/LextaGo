@@ -1,4 +1,4 @@
-import { techStack } from "@/data/home";
+import { techStack, techVisuals } from "@/data/home";
 import { getDictionary } from "@/i18n/getDictionary";
 import { TechCard } from "@/components/cards/TechCard";
 import { Reveal } from "@/components/motion/Reveal";
@@ -18,9 +18,8 @@ export async function TechStack() {
           {t.groups.map((group, i) => (
             <Reveal key={group.title} delay={i * 80} className={i === 3 ? "lg:col-span-2" : undefined}>
               <TechCard
-                index={String(i + 1).padStart(2, "0")}
-                label={t.label}
                 items={techStack[i]}
+                visual={techVisuals[i]}
                 {...group}
               />
             </Reveal>

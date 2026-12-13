@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import {
+  flowFeatureIcons,
   flowHub,
   flowNodeWidth,
   flowOutputs,
@@ -10,7 +11,9 @@ import { getDictionary } from "@/i18n/getDictionary";
 import { FlowNode } from "@/components/cards/FlowNode";
 import { Reveal } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
+import { FlowIcon } from "@/components/ui/FlowIcon";
 import { FlowPath, flowCurve } from "@/components/ui/FlowPath";
+import { LogoMark } from "@/components/ui/Logo";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 
 const { w, h } = flowViewBox;
@@ -32,19 +35,25 @@ export async function Integrations() {
         </Reveal>
 
         <Reveal>
-          <div className="rounded-xl border border-ink-700 bg-ink-900/60 p-6 lg:p-10">
-            <div className="text-mono-tag mb-6 hidden justify-between text-ink-400 lg:flex">
+          <div className="relative overflow-hidden rounded-xl border border-ink-700 bg-ink-900/60 p-6 lg:p-10">
+            {/* faint dot grid, fades toward the edges */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,var(--color-ink-600)_1px,transparent_0)] bg-[length:24px_24px] opacity-50 [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_72%)]"
+            />
+            <div className="text-mono-tag relative mb-6 hidden justify-between text-ink-400 lg:flex">
               <span>{t.sourcesLabel}</span>
               <span>{t.outputsLabel}</span>
             </div>
 
             <div
-              className="flex flex-col gap-3 lg:relative lg:block lg:aspect-[1000/460] lg:gap-0">
+              className="relative flex flex-col gap-3 lg:block lg:aspect-[1000/460] lg:gap-0">
               <div className="flex flex-col gap-3 lg:contents">
                 {t.sources.map((s, i) => (
                   <FlowNode
                     key={s.title}
                     tone="source"
+                    icon={flowSources[i].icon}
                     {...s}
                     className="lg:absolute lg:top-(--y) lg:left-0 lg:w-(--w) lg:-translate-y-1/2"
                     style={{ "--y": pct(flowSources[i].y, h), "--w": pct(flowNodeWidth, w) } as CSSProperties}
@@ -65,20 +74,38 @@ export async function Integrations() {
                 ))}
               </svg>
 
-              {/* Hub */}
+              {/* Hub: the workflow engine. Rings ping outward like a signal; the three steps light in turn. */}
               <div
-                className="flex flex-col items-center gap-3 rounded-lg border border-indigo-400 bg-indigo-500 px-6 py-6 text-center shadow-[0_0_80px_-8px] shadow-indigo-500/60 lg:absolute lg:top-(--y) lg:left-(--x) lg:w-(--w) lg:-translate-y-1/2"
+                className="relative flex flex-col items-center gap-3 lg:absolute lg:top-(--y) lg:left-(--x) lg:w-(--w) lg:-translate-y-1/2"
                 style={{ "--x": pct(flowHub.x, w), "--w": pct(flowHub.w, w), "--y": pct(flowHub.y, h) } as CSSProperties}
               >
-                <p className="text-h4 text-white">{t.hub.title}</p>
-                <p className="text-mono-tag text-indigo-100">{t.hub.caption}</p>
-                <ul className="flex flex-wrap justify-center gap-1.5">
-                  {t.hub.steps.map((step) => (
-                    <li key={step} className="text-label-s rounded-full bg-black/30 px-2.5 py-1 text-white">
-                      {step}
-                    </li>
+                <span aria-hidden className="pointer-events-none absolute inset-0 hidden lg:block">
+                  {[0, 1.6].map((delay) => (
+                    <span
+                      key={delay}
+                      className="absolute inset-0 rounded-lg border border-indigo-400/60 motion-safe:animate-[hub-ring_3.2s_var(--ease-out-expo)_infinite]"
+                      style={{ animationDelay: `${delay}s` }}
+                    />
                   ))}
-                </ul>
+                </span>
+                <div className="relative flex w-full flex-col items-center gap-3 rounded-lg border border-indigo-400 bg-indigo-500 px-5 py-6 text-center">
+                  <span className="grid size-12 place-items-center rounded-md bg-ink-950/35">
+                    <LogoMark size={28} />
+                  </span>
+                  <p className="text-h4 text-white">{t.hub.title}</p>
+                  <p className="text-mono-tag text-indigo-100">{t.hub.caption}</p>
+                  <ul className="flex flex-wrap justify-center gap-1.5">
+                    {t.hub.steps.map((step, i) => (
+                      <li
+                        key={step}
+                        className="text-label-s rounded-full bg-ink-950/35 px-2.5 py-1 text-white motion-safe:animate-[step-on_3.6s_ease-in-out_infinite]"
+                        style={{ animationDelay: `${i * 1.2}s` }}
+                      >
+                        {step}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
 
               <div className="flex flex-col gap-3 lg:contents">
@@ -86,6 +113,7 @@ export async function Integrations() {
                   <FlowNode
                     key={o.title}
                     tone="output"
+                    icon={flowOutputs[i].icon}
                     {...o}
                     className="lg:absolute lg:top-(--y) lg:right-0 lg:w-(--w) lg:-translate-y-1/2"
                     style={{ "--y": pct(flowOutputs[i].y, h), "--w": pct(flowNodeWidth, w) } as CSSProperties}
@@ -99,9 +127,14 @@ export async function Integrations() {
         <div className="grid gap-8 md:grid-cols-3">
           {t.features.map((f, i) => (
             <Reveal key={f.title} delay={i * 80}>
-              <div className="flex flex-col gap-3 border-t border-ink-700 pt-6">
-                <h3 className="text-h4 text-paper-50">{f.title}</h3>
-                <p className="text-body-m text-ink-300">{f.description}</p>
+              <div className="flex gap-4 border-t border-ink-700 pt-6">
+                <span className="grid size-10 shrink-0 place-items-center rounded-md border border-ink-700 bg-ink-900 text-lime-ink">
+                  <FlowIcon kind={flowFeatureIcons[i]} size={20} />
+                </span>
+                <div className="flex flex-col gap-2">
+                  <h3 className="text-h4 text-paper-50">{f.title}</h3>
+                  <p className="text-body-m text-ink-300">{f.description}</p>
+                </div>
               </div>
             </Reveal>
           ))}
