@@ -7,8 +7,9 @@ export function flowCurve(x1: number, y1: number, x2: number, y2: number) {
 const strokes = { lime: "var(--color-lime-ink)", indigo: "var(--color-indigo-ink)" } as const;
 
 /**
- * Animated connector for use inside an <svg>: faint rail + dashed flow + a travelling dot.
- * `delay` (seconds) staggers the dot; reduced-motion users get the static rail only.
+ * Animated connector for use inside an <svg>: faint rail + dashed flow + two data packets
+ * that travel along the curve (rotated to follow it). `delay` (seconds) staggers the packets;
+ * reduced-motion users get the static rail only.
  */
 export function FlowPath({
   d,
@@ -20,6 +21,7 @@ export function FlowPath({
   tone?: keyof typeof strokes;
 }) {
   const stroke = strokes[tone];
+  const dur = 3.6;
   return (
     <g>
       <path d={d} fill="none" stroke="var(--color-ink-600)" strokeWidth="1" />
@@ -27,15 +29,37 @@ export function FlowPath({
         d={d}
         fill="none"
         stroke={stroke}
-        strokeOpacity="0.55"
+        strokeOpacity="0.35"
         strokeWidth="1.5"
-        strokeDasharray="4 12"
+        strokeDasharray="3 13"
         strokeLinecap="round"
         className="motion-safe:animate-[dash_1.4s_linear_infinite]"
       />
-      <circle r="4" fill={stroke} className="motion-reduce:hidden">
-        <animateMotion dur="3.2s" begin={`${delay}s`} repeatCount="indefinite" path={d} />
-      </circle>
+      {[0, dur / 2].map((offset) => (
+        <g key={offset} className="motion-reduce:hidden">
+          <rect x="-7" y="-2" width="14" height="4" rx="2" fill={stroke} opacity="0">
+            <animateMotion
+              dur={`${dur}s`}
+              begin={`${delay + offset}s`}
+              repeatCount="indefinite"
+              path={d}
+              rotate="auto"
+              keyPoints="0;1"
+              keyTimes="0;1"
+              calcMode="spline"
+              keySplines="0.45 0 0.55 1"
+            />
+            <animate
+              attributeName="opacity"
+              values="0;0.95;0.95;0"
+              keyTimes="0;0.12;0.85;1"
+              dur={`${dur}s`}
+              begin={`${delay + offset}s`}
+              repeatCount="indefinite"
+            />
+          </rect>
+        </g>
+      ))}
     </g>
   );
 }
