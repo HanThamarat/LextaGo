@@ -74,6 +74,7 @@ export const th: Dictionary = {
     tags: ["เว็บแอป", "ระบบธุรกิจ", "แอปมือถือ", "ออกแบบ UX/UI"],
     ctaPrimary: "เริ่มโปรเจกต์",
     ctaFastwork: "จ้างผ่าน Fastwork",
+    mascotAlt: "โกโก้ มาสคอตของ Lextago ตัวสี่เหลี่ยมมนสีอินดิโกที่มีหูเป็นเส้นสแลชสีไลม์ กำลังโบกมือทักทาย",
   },
   clients: { label: "ได้รับความไว้วางใจจาก", aria: "ลูกค้า" },
   services: {

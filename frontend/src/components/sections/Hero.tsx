@@ -2,7 +2,7 @@ import { getDictionary } from "@/i18n/getDictionary";
 import { FASTWORK_URL } from "@/lib/site";
 import { HeroHeadline } from "@/components/motion/HeroHeadline";
 import { PointerParallax } from "@/components/motion/PointerParallax";
-import { HeroPanel } from "@/components/cards/HeroPanel";
+import { HeroMascot } from "@/components/cards/HeroMascot";
 import { Button } from "@/components/ui/Button";
 import { Tag } from "@/components/ui/Tag";
 
@@ -55,7 +55,7 @@ export async function Hero() {
         </div>
 
         <div className="lg:col-span-5">
-          <HeroPanel />
+          <HeroMascot alt={t.mascotAlt} />
         </div>
       </div>
     </section>

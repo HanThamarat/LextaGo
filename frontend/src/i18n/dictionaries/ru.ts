@@ -74,6 +74,7 @@ export const ru: Dictionary = {
     tags: ["Веб-приложение", "Бизнес-система", "Мобильное приложение", "UX/UI-дизайн"],
     ctaPrimary: "Начать",
     ctaFastwork: "Нанять на Fastwork",
+    mascotAlt: "Гого, талисман Lextago: дружелюбный индиго-квадратик с лаймовым ухом-слэшем машет рукой",
   },
   clients: { label: "Нам доверяют команды", aria: "Клиенты" },
   services: {
