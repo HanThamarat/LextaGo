@@ -20,7 +20,7 @@ export function TechCard({
   return (
     <article className="flex h-full flex-col gap-6 rounded-xl border border-ink-700 bg-ink-900 p-8 transition-[translate,border-color] duration-[450ms] ease-out-expo hover:-translate-y-1.5 hover:border-indigo-500">
       <div className="flex flex-col gap-3">
-        <p className="text-mono-tag text-lime-400">{index} — {label}</p>
+        <p className="text-mono-tag text-lime-ink">{index} — {label}</p>
         <h3 className="text-h3 text-paper-50">{title}</h3>
         <p className="text-body-m text-ink-300">{description}</p>
       </div>

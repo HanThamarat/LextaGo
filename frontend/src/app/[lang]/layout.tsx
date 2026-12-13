@@ -13,6 +13,7 @@ import { MotionProvider } from "@/components/motion/MotionProvider";
 import { PageTransition } from "@/components/motion/PageTransition";
 import { ScrollToTop } from "@/components/ui/ScrollToTop";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { themeInitScript } from "@/lib/theme";
 import { localeMeta, locales } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/getDictionary";
 import "../globals.css";
@@ -47,7 +48,10 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const locale = await getLocale();
   const { nav } = await getDictionary();
   return (
-    <html lang={localeMeta[locale].htmlLang} translate="no" className={`${fontVars} antialiased`}>
+    <html lang={localeMeta[locale].htmlLang} translate="no" suppressHydrationWarning className={`${fontVars} antialiased`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="min-h-dvh overflow-x-clip" suppressHydrationWarning>
         <MotionProvider>
           <SmoothScroll />

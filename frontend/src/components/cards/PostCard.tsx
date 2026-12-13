@@ -44,7 +44,7 @@ export function PostCard({
         </Link>
       </h3>
       {post.excerpt && <p className="line-clamp-3 text-body-s text-ink-300">{post.excerpt}</p>}
-      <span className="inline-flex items-center gap-2 text-label-s text-indigo-300 transition-[gap] group-hover/post:gap-3">
+      <span className="inline-flex items-center gap-2 text-label-s text-indigo-ink transition-[gap] group-hover/post:gap-3">
         {readLabel} <ArrowRightIcon size={14} />
       </span>
     </article>

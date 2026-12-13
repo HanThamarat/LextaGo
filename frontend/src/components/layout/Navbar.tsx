@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { MenuIcon } from "@/components/ui/Icon";
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
 import { Logo } from "@/components/ui/Logo";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { localizedHref } from "@/lib/site";
 
 /** Figma: Navbar (4:561) — floating glass pill, slides down on load. */
@@ -37,6 +38,7 @@ export async function Navbar() {
           <Suspense fallback={<span className="h-11 w-[84px]" />}>
             <LanguageSwitcher locale={locale} label={t.language} />
           </Suspense>
+          <ThemeToggle label={t.theme} names={{ system: t.themeSystem, light: t.themeLight, dark: t.themeDark }} />
           <Button href={localizedHref("#quote", locale)} size="md" className="hidden sm:inline-flex">
             {t.getStarted}
           </Button>

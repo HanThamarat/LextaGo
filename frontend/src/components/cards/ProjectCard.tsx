@@ -58,12 +58,12 @@ export function ProjectCard({
               <span className="aspect-[2.5] rounded-md bg-ink-800" />
             </div>
             <svg viewBox="0 0 260 70" fill="none" className="w-full">
-              <path d="M4 66 L52 42 L100 54 L150 20 L196 32 L256 4" stroke="#7f72ff" strokeWidth="2.5" />
+              <path d="M4 66 L52 42 L100 54 L150 20 L196 32 L256 4" stroke="var(--color-indigo-ink)" strokeWidth="2.5" />
             </svg>
           </div>
         </div>
         )}
-        <span className="pointer-events-none absolute top-[6%] right-[18%] rounded-full bg-lime-400 px-3.5 py-1.5 text-label-s text-ink-950 opacity-0 transition-[opacity,translate] duration-[450ms] ease-out-expo translate-y-2 group-hover/project:translate-y-0 group-hover/project:opacity-100 pointer-fine:hidden">
+        <span className="pointer-events-none absolute top-[6%] right-[18%] rounded-full bg-lime-400 px-3.5 py-1.5 text-label-s text-on-lime opacity-0 transition-[opacity,translate] duration-[450ms] ease-out-expo translate-y-2 group-hover/project:translate-y-0 group-hover/project:opacity-100 pointer-fine:hidden">
           {viewCaseLabel}
         </span>
       </div>

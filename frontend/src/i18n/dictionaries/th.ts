@@ -13,6 +13,10 @@ export const th: Dictionary = {
     getStarted: "เริ่มโปรเจกต์",
     openMenu: "เปิดเมนู",
     language: "ภาษา",
+    theme: "ธีม",
+    themeSystem: "ตามระบบ",
+    themeLight: "สว่าง",
+    themeDark: "มืด",
     home: "หน้าแรก Lextago",
   },
   blog: {

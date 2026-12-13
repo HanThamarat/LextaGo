@@ -11,7 +11,7 @@ export async function Testimonial() {
     <section aria-label={t.aria} className="py-24 lg:py-[120px]">
       <Container>
         <Reveal as="figure" className="mx-auto flex max-w-[1220px] flex-col items-center gap-8 text-center">
-          <span aria-hidden className="serif-accent h-16 text-[160px] leading-[0.9] text-lime-400">
+          <span aria-hidden className="serif-accent h-16 text-[160px] leading-[0.9] text-lime-ink">
             “
           </span>
           <blockquote>

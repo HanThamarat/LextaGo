@@ -82,7 +82,7 @@ function Wave() {
         </linearGradient>
       </defs>
       <path d="M0 45 C20 20 35 55 55 35 S90 10 110 38 S150 60 170 30 S215 8 235 35 S280 50 300 22 V70 H0Z" fill="url(#sv-wave)" />
-      <path d="M0 45 C20 20 35 55 55 35 S90 10 110 38 S150 60 170 30 S215 8 235 35 S280 50 300 22" fill="none" stroke="var(--color-indigo-300)" strokeWidth="1.5" className="[stroke-dasharray:600] animate-[draw_2.4s_var(--ease-out-expo)_both]" />
+      <path d="M0 45 C20 20 35 55 55 35 S90 10 110 38 S150 60 170 30 S215 8 235 35 S280 50 300 22" fill="none" stroke="var(--color-indigo-ink)" strokeWidth="1.5" className="[stroke-dasharray:600] animate-[draw_2.4s_var(--ease-out-expo)_both]" />
     </svg>
   );
 }
@@ -92,11 +92,11 @@ const visuals: Record<ServiceKind, ReactNode> = {
     <Win className="absolute top-8 -right-3 w-[200px] sm:top-12">
       <Head title="Navbar.tsx" />
       <div className="flex flex-col gap-1.5 font-mono text-[11px]">
-        <span className="text-indigo-300">export function Nav() {"{"}</span>
+        <span className="text-indigo-ink">export function Nav() {"{"}</span>
         <span className="pl-3 text-ink-300">const [open, set] = useState()</span>
         <span className="pl-3 text-ink-300">useEffect(() =&gt; {"{"} … {"}"})</span>
-        <span className="pl-3 text-lime-400">return &lt;Header /&gt;</span>
-        <span className="flex items-center text-indigo-300">{"}"}<i className="ml-1 h-3 w-1 animate-pulse-dot bg-lime-400" /></span>
+        <span className="pl-3 text-lime-ink">return &lt;Header /&gt;</span>
+        <span className="flex items-center text-indigo-ink">{"}"}<i className="ml-1 h-3 w-1 animate-pulse-dot bg-lime-400" /></span>
       </div>
     </Win>
   ),
@@ -107,7 +107,7 @@ const visuals: Record<ServiceKind, ReactNode> = {
         <p className="mb-3 text-center text-[11px] text-ink-300">Enter your secure passcode to continue</p>
         <div className="mb-3 grid grid-cols-6 gap-1.5">
           {[0, 1, 2, 3, 4, 5].map((i) => (
-            <span key={i} className="flex h-7 items-center justify-center rounded-md border border-ink-600 font-mono text-[11px] text-lime-400">
+            <span key={i} className="flex h-7 items-center justify-center rounded-md border border-ink-600 font-mono text-[11px] text-lime-ink">
               {i < 3 ? "•" : ""}
             </span>
           ))}
@@ -115,7 +115,7 @@ const visuals: Record<ServiceKind, ReactNode> = {
         <div className="rounded-full border border-ink-600 py-1.5 text-center text-[11px] text-ink-200">Verify Code</div>
       </Win>
       <div className="flex flex-col gap-2">
-        <span className="flex size-10 items-center justify-center rounded-xl border border-ink-600 bg-ink-950/70 text-lime-400">◉</span>
+        <span className="flex size-10 items-center justify-center rounded-xl border border-ink-600 bg-ink-950/70 text-lime-ink">◉</span>
         <Win className="hidden w-[150px] animate-bob p-2.5 text-[10px] text-ink-300 sm:block">
           <p className="mb-1 text-ink-400">MESSAGES · now</p>
           Your passcode is <b className="text-paper-50">88124</b>
@@ -200,7 +200,7 @@ const visuals: Record<ServiceKind, ReactNode> = {
       <Head title="Frame" status="16:9" tone="text-ink-400" />
       <div className="relative flex h-24 items-center justify-center rounded-md border border-dashed border-ink-600">
         <span className="relative border border-indigo-400 px-3 py-1 font-serif text-2xl text-paper-50">Aa<i className="absolute -top-1 -left-1 size-1.5 bg-indigo-400" /><i className="absolute -right-1 -bottom-1 size-1.5 bg-indigo-400" /></span>
-        <Pill className="absolute right-2 bottom-2 bg-lime-400 text-ink-950">Approved</Pill>
+        <Pill className="absolute right-2 bottom-2 bg-lime-400 text-on-lime">Approved</Pill>
       </div>
     </Win>
   ),

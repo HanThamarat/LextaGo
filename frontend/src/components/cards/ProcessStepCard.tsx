@@ -24,7 +24,7 @@ export function ProcessStepCard({
       <span
         className={cn(
           "serif-accent text-[72px] leading-none transition-colors duration-[450ms]",
-          active ? "text-lime-400" : "text-indigo-400",
+          active ? "text-lime-ink" : "text-indigo-ink",
         )}
       >
         {number}

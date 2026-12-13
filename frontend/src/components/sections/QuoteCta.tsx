@@ -13,7 +13,7 @@ export async function QuoteCta() {
       <Container>
         <Reveal y={0} scale={0.94} radius={[80, 40]} className="grid gap-12 rounded-2xl bg-indigo-500 p-6 sm:p-10 lg:grid-cols-[1fr_520px] lg:p-16">
           <div className="flex flex-col gap-7 lg:pt-5">
-            <Eyebrow>{t.eyebrow}</Eyebrow>
+            <Eyebrow className="text-lime-400">{t.eyebrow}</Eyebrow>
             <h2 className="max-w-[568px] text-h1 text-white">{t.title}</h2>
             <ul className="flex flex-col gap-3.5">
               {t.checklist.map((item, i) => (

@@ -38,10 +38,10 @@ export function PackageCard({
       <div className="flex items-center justify-between gap-3">
         <p className={cn("text-mono-tag", featured ? "text-lime-400" : "text-ink-300")}>{category}</p>
         {featured && (
-          <span className="rounded-full bg-lime-400 px-2.5 py-1 text-label-s text-ink-950">{labels.mostBooked}</span>
+          <span className="rounded-full bg-lime-400 px-2.5 py-1 text-label-s text-on-lime">{labels.mostBooked}</span>
         )}
       </div>
-      <h3 className="text-h3 text-paper-50">{title}</h3>
+      <h3 className="text-h3 text-white">{title}</h3>
       <p className={cn("text-body-s", featured ? "text-white/85" : "text-ink-300")}>{description}</p>
       <div className="mt-auto flex flex-col gap-1.5 pt-4">
         <p className="flex items-baseline gap-2">
