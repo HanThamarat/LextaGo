@@ -1,5 +1,6 @@
 import { isLeadSource, LEAD_LIMITS, type Lead } from "../../domain/lead/Lead";
 import type { LeadRepository } from "../../domain/lead/LeadRepository";
+import type { Notifier } from "../notification/Notifier";
 import { ValidationError } from "../../shared/errors/AppError";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -30,7 +31,10 @@ export interface CreateLeadInput {
 
 /** Use case: "Quick brief" form on the landing page → new lead in the pipeline. */
 export class CreateLead {
-  constructor(private readonly leads: LeadRepository) {}
+  constructor(
+    private readonly leads: LeadRepository,
+    private readonly notifier: Notifier,
+  ) {}
 
   async execute(input: CreateLeadInput): Promise<Lead> {
     const name = text(input.name, LEAD_LIMITS.name);
@@ -44,6 +48,8 @@ export class CreateLead {
 
     const budget = parseBudget(input.budget);
 
-    return this.leads.create({ name, email, scope, source, budget, notes });
+    const lead = await this.leads.create({ name, email, scope, source, budget, notes });
+    this.notifier.newLead(lead); // fire-and-forget
+    return lead;
   }
 }

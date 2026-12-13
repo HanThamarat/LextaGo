@@ -2,6 +2,7 @@ import { DataSource } from "typeorm";
 import { env } from "../../config/env";
 import { LeadSchema } from "./schemas/LeadSchema";
 import { ClientSchema } from "./schemas/ClientSchema";
+import { NotificationSettingsSchema } from "./schemas/NotificationSettingsSchema";
 import { PostSchema } from "./schemas/PostSchema";
 import { ProjectSchema } from "./schemas/ProjectSchema";
 
@@ -13,7 +14,7 @@ import { ProjectSchema } from "./schemas/ProjectSchema";
 export const AppDataSource = new DataSource({
   type: "postgres",
   url: env.databaseUrl,
-  entities: [LeadSchema, ProjectSchema, ClientSchema, PostSchema],
+  entities: [LeadSchema, NotificationSettingsSchema, ProjectSchema, ClientSchema, PostSchema],
   synchronize: false,
   migrationsRun: false,
   logging: env.dbLogging,

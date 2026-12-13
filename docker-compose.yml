@@ -6,6 +6,13 @@ services:
       dockerfile: Dockerfile.dev
     environment:
       PORT: 3000
+      CMS_ADMIN_URL: http://localhost:4001
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_SECURE: ${SMTP_SECURE:-false}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      MAIL_FROM: ${MAIL_FROM:-Lextago <no-reply@example.com>}
       CMS_PUBLIC_URL: http://localhost:4000 # prefixes locally-stored project covers (/api/uploads/...)
       # Postgres runs in the lextago-cms stack and is published on the host's localhost:5432.
       # Inside this container "localhost" is the container itself, so reach the host via host.docker.internal.
