@@ -70,11 +70,11 @@ export async function Integrations() {
                 className="flex flex-col items-center gap-3 rounded-lg border border-indigo-400 bg-indigo-500 px-6 py-6 text-center shadow-[0_0_80px_-8px] shadow-indigo-500/60 lg:absolute lg:top-(--y) lg:left-(--x) lg:w-(--w) lg:-translate-y-1/2"
                 style={{ "--x": pct(flowHub.x, w), "--w": pct(flowHub.w, w), "--y": pct(flowHub.y, h) } as CSSProperties}
               >
-                <p className="text-h4 text-paper-50">{t.hub.title}</p>
+                <p className="text-h4 text-white">{t.hub.title}</p>
                 <p className="text-mono-tag text-indigo-100">{t.hub.caption}</p>
                 <ul className="flex flex-wrap justify-center gap-1.5">
                   {t.hub.steps.map((step) => (
-                    <li key={step} className="text-label-s rounded-full bg-ink-950/40 px-2.5 py-1 text-paper-50">
+                    <li key={step} className="text-label-s rounded-full bg-black/30 px-2.5 py-1 text-white">
                       {step}
                     </li>
                   ))}

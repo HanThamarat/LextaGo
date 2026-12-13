@@ -26,7 +26,7 @@ export function ScrollToTop({ label }: { label: string }) {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 24, scale: 0.8 }}
           transition={{ duration: DURATION.base, ease: EASE_OUT_EXPO }}
-          className="fixed right-4 bottom-40 z-40 grid size-12 cursor-pointer place-items-center rounded-full border border-ink-600 bg-ink-900/80 text-paper-50 backdrop-blur-xl transition-colors hover:border-lime-400 hover:bg-lime-400 hover:text-ink-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400 sm:right-6 sm:bottom-6"
+          className="fixed right-4 bottom-40 z-40 grid size-12 cursor-pointer place-items-center rounded-full border border-ink-600 bg-ink-900/80 text-paper-50 backdrop-blur-xl transition-colors hover:border-lime-400 hover:bg-lime-400 hover:text-on-lime focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400 sm:right-6 sm:bottom-6"
         >
           <ArrowUpIcon size={18} />
         </motion.button>

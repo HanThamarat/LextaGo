@@ -4,7 +4,7 @@ export function flowCurve(x1: number, y1: number, x2: number, y2: number) {
   return `M${x1} ${y1} C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}`;
 }
 
-const strokes = { lime: "var(--color-lime-400)", indigo: "var(--color-indigo-400)" } as const;
+const strokes = { lime: "var(--color-lime-ink)", indigo: "var(--color-indigo-ink)" } as const;
 
 /**
  * Animated connector for use inside an <svg>: faint rail + dashed flow + a travelling dot.

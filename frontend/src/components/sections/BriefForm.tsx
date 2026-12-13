@@ -89,7 +89,7 @@ export function BriefForm({ t }: { t: Dictionary["quote"]["form"] }) {
         {status === "sent" && <SlashConfetti />}
         </span>
         <p role="status" aria-live="polite" className="text-label-s">
-          {status === "sent" && <span className="text-lime-400">{t.success}</span>}
+          {status === "sent" && <span className="text-lime-ink">{t.success}</span>}
           {status === "error" && <span className="text-coral-500">{error}</span>}
         </p>
       </div>

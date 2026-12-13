@@ -32,6 +32,11 @@
   --color-mint-500: #2fd9a0;
   --color-amber-500: #ffb020;
   --color-coral-500: #ff6b4a;
+  /* Accent colours used as TEXT/strokes on page surfaces — darker shades in the light theme */
+  --color-lime-ink: #d6ff4a;
+  --color-indigo-ink: #7f72ff;
+  /* Dark text that stays dark on lime fills in both themes */
+  --color-on-lime: #07080c;
 
   /* Fonts (CSS vars set by next/font in layout.tsx) */
   /* Per-glyph fallbacks: Sora/Instrument have no Cyrillic or Thai → Inter / Noto. */
@@ -74,7 +79,7 @@
     to { opacity: 1; translate: 0 0; }
   }
   @keyframes step-on {
-    0%, 22% { background-color: var(--color-lime-400); color: var(--color-ink-950); scale: 1.12; }
+    0%, 22% { background-color: var(--color-lime-400); color: var(--color-on-lime); scale: 1.12; }
     28%, 100% { background-color: var(--color-ink-700); color: var(--color-ink-300); scale: 1; }
   }
   @keyframes ring-fill {
@@ -173,6 +178,45 @@
   letter-spacing: -0.02em;
 }
 
+/* ── Themes ───────────────────────────────────────────────────────────────
+   Dark is the default token set (above). Light re-maps the ink/paper scales, so every
+   `bg-ink-*` / `text-paper-50` utility flips automatically. `.theme-dark` pins a subtree
+   (e.g. code blocks) to the dark palette. */
+html[data-theme="light"] {
+  --color-ink-950: #f5f3ec;
+  --color-ink-900: #ffffff;
+  --color-ink-800: #eeebe1;
+  --color-ink-700: #e0dccf;
+  --color-ink-600: #cdc8b8;
+  --color-ink-500: #a39e8e;
+  --color-ink-400: #6a665a;
+  --color-ink-300: #504d43;
+  --color-ink-200: #38362e;
+  --color-ink-100: #1d1c17;
+  --color-paper-50: #0b0d14;
+  --color-paper-100: #12151f;
+  --color-paper-200: #1b1f2c;
+  --color-lime-ink: #587000;
+  --color-indigo-ink: #4b3bf5;
+  color-scheme: light;
+}
+.theme-dark {
+  --color-ink-950: #07080c;
+  --color-ink-900: #0b0d14;
+  --color-ink-800: #12151f;
+  --color-ink-700: #1b1f2c;
+  --color-ink-600: #2a2f3f;
+  --color-ink-500: #454b5e;
+  --color-ink-400: #6b7185;
+  --color-ink-300: #9ca1b2;
+  --color-ink-200: #c9ccd6;
+  --color-ink-100: #e7e8ee;
+  --color-paper-50: #fbfaf7;
+  --color-lime-ink: #d6ff4a;
+  --color-indigo-ink: #7f72ff;
+  color-scheme: dark;
+}
+
 /* Pin scroll sequences only where the pinned frame fits the screen. */
 @custom-variant pin (@media (min-width: 64rem) and (min-height: 50rem));
 
@@ -190,10 +234,11 @@
     background: var(--color-ink-950);
     color: var(--color-paper-50);
     font-family: var(--font-sans);
+    transition: background-color 250ms ease, color 250ms ease;
   }
   ::selection {
     background: var(--color-lime-400);
-    color: var(--color-ink-950);
+    color: var(--color-on-lime);
   }
   :focus-visible {
     outline: 2px solid var(--color-indigo-400);
@@ -224,6 +269,7 @@
   .code-card .hljs-quote {
     @apply text-ink-400;
   }
+  .code-card { color-scheme: dark; }
   .code-card .hljs-keyword,
   .code-card .hljs-selector-tag,
   .code-card .hljs-literal {
@@ -241,7 +287,7 @@
   .code-card .hljs-title,
   .code-card .hljs-function,
   .code-card .hljs-name {
-    @apply text-lime-300;
+    @apply text-lime-ink;
   }
   .code-card .hljs-type,
   .code-card .hljs-class .hljs-title,

@@ -13,6 +13,10 @@ export const ru: Dictionary = {
     getStarted: "Начать",
     openMenu: "Открыть меню",
     language: "Язык",
+    theme: "Тема",
+    themeSystem: "Системная",
+    themeLight: "Светлая",
+    themeDark: "Тёмная",
     home: "Главная Lextago",
   },
   blog: {

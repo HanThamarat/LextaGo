@@ -6,7 +6,7 @@ const tone: Record<PostCategory, string> = {
   "case-study": "from-indigo-500 to-ink-900",
   guide: "from-indigo-600 to-ink-800",
   fastwork: "from-ink-700 to-ink-900",
-  "ux-ui": "from-lime-400 to-lime-500 text-ink-950",
+  "ux-ui": "from-lime-400 to-lime-500 text-on-lime",
   engineering: "from-ink-800 to-ink-950",
 };
 

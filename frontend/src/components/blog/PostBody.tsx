@@ -17,7 +17,7 @@ const alignClass = (node: PostNode) =>
 function renderText(node: PostNode, key: number): ReactNode {
   let out: ReactNode = node.text;
   for (const mark of node.marks ?? []) {
-    if (mark.type === "code") out = <code className="rounded-sm bg-ink-800 px-1.5 py-0.5 font-mono text-[0.9em] text-lime-300">{out}</code>;
+    if (mark.type === "code") out = <code className="rounded-sm bg-ink-800 px-1.5 py-0.5 font-mono text-[0.9em] text-lime-ink">{out}</code>;
     else if (mark.type === "bold") out = <strong className="font-semibold text-paper-50">{out}</strong>;
     else if (mark.type === "italic") out = <em>{out}</em>;
     else if (mark.type === "underline") out = <u>{out}</u>;
@@ -28,7 +28,7 @@ function renderText(node: PostNode, key: number): ReactNode {
         <a
           href={href}
           {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-          className="text-indigo-300 underline underline-offset-4 transition-colors hover:text-indigo-100"
+          className="text-indigo-ink underline underline-offset-4 transition-colors hover:text-paper-50"
         >
           {out}
         </a>
@@ -61,7 +61,7 @@ function Block({ node, labels }: { node: PostNode; labels: PostBodyLabels }) {
       return <ul className="flex list-none flex-col gap-3 text-body-l text-ink-200">{children()}</ul>;
     case "orderedList":
       return (
-        <ol start={Number(node.attrs?.start) || 1} className="flex list-decimal flex-col gap-3 pl-6 text-body-l text-ink-200 marker:text-lime-400">
+        <ol start={Number(node.attrs?.start) || 1} className="flex list-decimal flex-col gap-3 pl-6 text-body-l text-ink-200 marker:text-lime-ink">
           {children()}
         </ol>
       );

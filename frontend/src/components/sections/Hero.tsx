@@ -59,18 +59,18 @@ export async function Hero() {
         <svg viewBox="0 0 200 60" fill="none" className="mt-8 w-full">
           <path
             d="M2 58 L40 38 L80 42 L118 8 L158 14 L198 -20"
-            stroke="#d6ff4a"
+            stroke="var(--color-lime-ink)"
             strokeWidth="3"
             strokeLinejoin="round"
           />
         </svg>
       </FloatCard>
-      <FloatCard className="top-[470px] right-[3%] w-[220px] -rotate-8 border-lime-400 bg-lime-400 text-ink-950">
+      <FloatCard className="top-[470px] right-[3%] w-[220px] -rotate-8 border-lime-400 bg-lime-400 text-on-lime">
         <p className="font-mono text-xs tracking-[0.06em]">STATUS</p>
         <p className="mt-3 font-display text-[28px] leading-9 tracking-[-0.04em]">Shipped ✓</p>
       </FloatCard>
       <FloatCard className="top-[690px] right-[4%] w-[200px] rotate-5 border-indigo-500 bg-indigo-500 [animation-delay:-4s]">
-        <pre className="py-2 font-mono text-sm text-white">{`<Lextago\n  go={true} />`}</pre>
+        <pre className="py-2 font-mono text-sm text-paper-50">{`<Lextago\n  go={true} />`}</pre>
       </FloatCard>
 
     </section>

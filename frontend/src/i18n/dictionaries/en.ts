@@ -14,6 +14,10 @@ export const en = {
     getStarted: "Get started",
     openMenu: "Open menu",
     language: "Language",
+    theme: "Theme",
+    themeSystem: "System",
+    themeLight: "Light",
+    themeDark: "Dark",
     home: "Lextago home",
   },
   blog: {

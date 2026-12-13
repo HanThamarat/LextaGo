@@ -17,7 +17,7 @@ function ClientLogo({ client }: { client: CmsClient }) {
     />
   ) : (
     <span
-      className={`${itemClass} font-display text-2xl font-semibold tracking-[-0.03em] text-ink-400/80 grayscale hover:text-white`}
+      className={`${itemClass} font-display text-2xl font-semibold tracking-[-0.03em] text-ink-400/80 grayscale hover:text-paper-50`}
     >
       {client.name}
     </span>
