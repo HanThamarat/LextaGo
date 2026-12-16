@@ -21,11 +21,14 @@ export function LanguageSwitcher({
   locale,
   label,
   className,
+  variant = "dropdown",
 }: {
   locale: Locale;
   /** Accessible name, e.g. "Language". */
   label: string;
   className?: string;
+  /** "dropdown" = pill + popover (nav bar); "inline" = all languages in a row (mobile menu). */
+  variant?: "dropdown" | "inline";
 }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
@@ -82,6 +85,38 @@ export function LanguageSwitcher({
       setOpen(false);
     }
   };
+
+  if (variant === "inline") {
+    return (
+      <ul aria-label={label} className={cn("flex gap-2", className)}>
+        {locales.map((l) => {
+          const active = l === locale;
+          return (
+            <li key={l} className="flex-1">
+              <Link
+                href={hrefFor(l)}
+                hrefLang={localeMeta[l].htmlLang}
+                lang={localeMeta[l].htmlLang}
+                scroll={false}
+                aria-current={active ? "true" : undefined}
+                aria-label={localeMeta[l].label}
+                onClick={(e) => choose(e, l)}
+                className={cn(
+                  "flex h-11 items-center justify-center gap-2 rounded-full border py-1.5 pr-3 pl-1.5 transition-colors",
+                  active ? "border-indigo-500 bg-indigo-500/16" : "border-ink-600 hover:border-ink-500 hover:bg-ink-800",
+                )}
+              >
+                <Flag locale={l} size={30} />
+                <span className="font-mono text-xs font-medium tracking-[0.06em] text-paper-50">
+                  {localeMeta[l].short}
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    );
+  }
 
   return (
     <div ref={rootRef} className={cn("relative", className)}>
